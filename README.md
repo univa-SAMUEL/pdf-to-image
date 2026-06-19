@@ -9,6 +9,26 @@ PDF 파일을 이미지(PNG/JPEG)로 변환하는 도구입니다.
 - PNG, JPEG 등 다양한 출력 포맷 지원
 - 해상도(DPI) 및 품질 설정 가능
 
+## 변환 플로우
+
+```mermaid
+flowchart TD
+    A([📄 PDF 파일 입력]) --> B[옵션 파싱\n--page / --dpi / --format]
+    B --> C{페이지 범위}
+    C -- 전체 --> D[전체 페이지 목록 추출]
+    C -- 특정 페이지 --> E[해당 페이지만 선택]
+    D --> F[페이지 렌더링\nDPI 적용]
+    E --> F
+    F --> G{출력 포맷}
+    G -- PNG --> H[PNG 인코딩]
+    G -- JPEG --> I[JPEG 인코딩\n품질 압축]
+    H --> J[파일 저장\n./output/page-N.png]
+    I --> J
+    J --> K{다음 페이지?}
+    K -- Yes --> F
+    K -- No --> L([✅ 변환 완료])
+```
+
 ## 설치
 
 ```bash
